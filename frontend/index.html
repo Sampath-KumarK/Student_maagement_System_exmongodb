@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Student Management System</h1>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <span id="totalStudents">0</span>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <span id="avgPercentage">0%</span>
+                    <p>Average %</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar Forms -->
+            <aside class="sidebar">
+                <!-- Add/Edit Form -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2 id="form-title">
+                            <i class="fas fa-user-plus"></i>
+                            Add New Student
+                        </h2>
+                    </div>
+                    <form id="studentForm" class="student-form">
+                        <div class="input-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="rollNo">
+                                <i class="fas fa-id-card"></i> Roll Number
+                            </label>
+                            <input type="number" id="rollNo" name="rollNo" placeholder="Enter roll number" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="password" name="password" placeholder="Enter password (min 6 chars)" required>
+                        </div>
+
+                        <div class="marks-section">
+                            <h3><i class="fas fa-chart-bar"></i> Subject Marks</h3>
+                            <div class="marks-grid">
+                                <div class="input-group">
+                                    <label for="maths">
+                                        <i class="fas fa-calculator"></i> Mathematics
+                                    </label>
+                                    <input type="number" id="maths" name="maths" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="physics">
+                                        <i class="fas fa-atom"></i> Physics
+                                    </label>
+                                    <input type="number" id="physics" name="physics" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="chemistry">
+                                        <i class="fas fa-flask"></i> Chemistry
+                                    </label>
+                                    <input type="number" id="chemistry" name="chemistry" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-card" id="previewCard" style="display: none;">
+                            <h4><i class="fas fa-eye"></i> Preview</h4>
+                            <div class="preview-content">
+                                <p><strong>Total:</strong> <span id="previewTotal">0</span></p>
+                                <p><strong>Percentage:</strong> <span id="previewPercentage">0%</span></p>
+                                <p><strong>Grade:</strong> <span id="previewGrade" class="grade-A">A</span></p>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                <span id="submitText">Add Student</span>
+                            </button>
+                            <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">
+                                <i class="fas fa-times"></i> Cancel Edit
+                            </button>
+                            <button type="button" id="clearBtn" class="btn btn-outline">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-search"></i> Search Student</h2>
+                    </div>
+                    <form id="searchForm" class="search-form">
+                        <div class="input-group">
+                            <label for="searchRollNo">
+                                <i class="fas fa-id-badge"></i> Enter Roll Number
+                            </label>
+                            <div class="search-box">
+                                <input type="number" id="searchRollNo" placeholder="Search by roll number" required>
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="searchResult" class="search-result" style="display: none;">
+                        <div class="result-header">
+                            <h4>Student Details</h4>
+                            <button id="closeResult" class="close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="result-content">
+                            <div class="student-info">
+                                <p><i class="fas fa-user"></i> <strong>Name:</strong> <span id="resultName">-</span></p>
+                                <p><i class="fas fa-id-card"></i> <strong>Roll No:</strong> <span id="resultRollNo">-</span></p>
+                                <p><i class="fas fa-calculator"></i> <strong>Maths:</strong> <span id="resultMaths">-</span></p>
+                                <p><i class="fas fa-atom"></i> <strong>Physics:</strong> <span id="resultPhysics">-</span></p>
+                                <p><i class="fas fa-flask"></i> <strong>Chemistry:</strong> <span id="resultChemistry">-</span></p>
+                            </div>
+                            <div class="result-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="resultTotal">0</span>
+                                    <span class="stat-label">Total</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="resultPercentage">0%</span>
+                                    <span class="stat-label">Percentage</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value grade-A" id="resultGrade">A</span>
+                                    <span class="stat-label">Grade</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button id="editResultBtn" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button id="deleteResultBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section class="content-area">
+                <!-- Table Header -->
+                <div class="table-header">
+                    <h2>
+                        <i class="fas fa-list-alt"></i>
+                        Student Records
+                    </h2>
+                    <div class="table-controls">
+                        <div class="search-control">
+                            <input type="text" id="tableSearch" placeholder="Search students...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button id="refreshBtn" class="btn btn-refresh">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button id="exportBtn" class="btn btn-success">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="rollNo">
+                                    Roll No <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="name">
+                                    Name <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="maths">
+                                    Maths <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="physics">
+                                    Physics <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="chemistry">
+                                    Chemistry <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="total">
+                                    Total <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="percentage">
+                                    % <i class="fas fa-sort"></i>
+                                </th>
+                                <th>Grade</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be loaded here -->
+                            <tr class="empty-row">
+                                <td colspan="9">
+                                    <div class="empty-state">
+                                        <i class="fas fa-users-slash"></i>
+                                        <p>No student records found</p>
+                                        <p class="empty-hint">Add your first student using the form!</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5"><strong>Class Average:</strong></td>
+                                <td id="classTotal">0</td>
+                                <td id="classPercentage">0%</td>
+                                <td id="classGrade">-</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Table Footer -->
+                <div class="table-footer">
+                    <div class="pagination-info">
+                        Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> students
+                    </div>
+                    <div class="pagination-controls">
+                        <button id="prevBtn" class="btn btn-outline" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="page-numbers" id="pageNumbers"></div>
+                        <button id="nextBtn" class="btn btn-outline">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Student Management System | Made with <i class="fas fa-heart"></i> by Sampath</p>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Operation completed successfully!</span>
+        </div>
+        <div class="toast-progress"></div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirm Action</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+                <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="assets/js/utils.js"></script>
+</body>
+</html>
